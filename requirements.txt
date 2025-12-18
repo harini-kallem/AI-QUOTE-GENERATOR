@@ -1,0 +1,25 @@
+from flask import Flask, render_template, jsonify
+import random
+
+app = Flask(_name_)
+
+quotes = [
+    "Artificial intelligence is the new electricity.",
+    "AI will not replace humans, but humans using AI will replace humans who don’t.",
+    "The goal of AI is not to replace humans, but to augment human intelligence.",
+    "Machines can learn patterns, humans give them purpose.",
+    "AI is a tool; how we use it defines the future.",
+    "The best way to predict the future is to build it with intelligence.",
+    "AI thrives on data, wisdom thrives on understanding."
+]
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+@app.route("/quote")
+def get_quote():
+    return jsonify({"quote": random.choice(quotes)})
+
+if _name_ == "_main_":
+    app.run(debug=True)
